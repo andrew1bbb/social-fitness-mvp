@@ -1,0 +1,135 @@
+import type { FoodEntry, Friend, UserProfile, WorkoutEntry } from "../types/fitness";
+import { createId, getToday, getYesterday } from "../lib/fitness";
+
+export const demoProfile: UserProfile = {
+  name: "Alex",
+  age: 20,
+  goal: "Bulk",
+  currentWeight: 172,
+  goalWeight: 185,
+  calorieTarget: 2850,
+  proteinTarget: 175,
+  gymFrequencyGoal: 5,
+  streak: 6,
+  avatarXp: 640,
+  checkedIn: false,
+  onboardedAt: getToday(),
+  lastWorkoutDate: getYesterday(),
+};
+
+export const friends: Friend[] = [
+  {
+    id: "maya",
+    name: "Maya",
+    handle: "@mayalifts",
+    avatarLevel: 9,
+    streak: 14,
+    weeklyWorkouts: 6,
+    checkedIn: true,
+    lastCheckIn: "Main Rec",
+    badge: "Hot streak",
+    xp: 2210,
+    accent: "volt",
+  },
+  {
+    id: "dev",
+    name: "Dev",
+    handle: "@devbulk",
+    avatarLevel: 7,
+    streak: 10,
+    weeklyWorkouts: 5,
+    checkedIn: false,
+    lastCheckIn: "Yesterday",
+    badge: "Protein king",
+    xp: 1740,
+    accent: "bolt",
+  },
+  {
+    id: "jordan",
+    name: "Jordan",
+    handle: "@jordanpr",
+    avatarLevel: 6,
+    streak: 8,
+    weeklyWorkouts: 4,
+    checkedIn: true,
+    lastCheckIn: "North Gym",
+    badge: "PR hunter",
+    xp: 1510,
+    accent: "ember",
+  },
+  {
+    id: "nina",
+    name: "Nina",
+    handle: "@ninacuts",
+    avatarLevel: 5,
+    streak: 5,
+    weeklyWorkouts: 4,
+    checkedIn: false,
+    lastCheckIn: "2 days ago",
+    badge: "Cut locked",
+    xp: 1225,
+    accent: "bolt",
+  },
+  {
+    id: "sam",
+    name: "Sam",
+    handle: "@samsets",
+    avatarLevel: 4,
+    streak: 3,
+    weeklyWorkouts: 3,
+    checkedIn: true,
+    lastCheckIn: "Main Rec",
+    badge: "Back day",
+    xp: 980,
+    accent: "volt",
+  },
+];
+
+export const quickFoods = [
+  { name: "Chicken rice bowl", calories: 610, protein: 48, carbs: 68, fats: 16 },
+  { name: "Greek yogurt + granola", calories: 340, protein: 31, carbs: 42, fats: 7 },
+  { name: "Protein shake", calories: 190, protein: 32, carbs: 8, fats: 4 },
+  { name: "Campus omelet wrap", calories: 520, protein: 35, carbs: 44, fats: 22 },
+];
+
+export const seedFoodEntries = (today = getToday()): FoodEntry[] => [
+  {
+    id: createId(),
+    name: "Greek yogurt + granola",
+    calories: 340,
+    protein: 31,
+    carbs: 42,
+    fats: 7,
+    date: today,
+  },
+  {
+    id: createId(),
+    name: "Chicken rice bowl",
+    calories: 610,
+    protein: 48,
+    carbs: 68,
+    fats: 16,
+    date: today,
+  },
+];
+
+export const seedWorkoutEntries = (today = getToday()): WorkoutEntry[] => [
+  {
+    id: createId(),
+    exercise: "Bench press",
+    sets: 4,
+    reps: 8,
+    weight: 155,
+    date: today,
+    completed: false,
+  },
+  {
+    id: createId(),
+    exercise: "Lat pulldown",
+    sets: 3,
+    reps: 10,
+    weight: 120,
+    date: today,
+    completed: false,
+  },
+];
